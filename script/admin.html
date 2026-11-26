@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Gestion des annonces — UMBB{% endblock %}
+{% block content %}
+<h1>Gestion des annonces</h1>
+
+<section>
+  <h2>{% if editing %}Modifier une annonce{% else %}Publier une annonce{% endif %}</h2>
+  <form class="stack" method="post"
+        action="{% if editing %}{{ url_for('admin_edit', ann_id=editing.id) }}{% else %}{{ url_for('admin_add') }}{% endif %}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="title">Titre</label>
+    <input id="title" name="title" type="text" maxlength="200" required value="{{ editing.title if editing else '' }}">
+    <label for="content">Contenu</label>
+    <textarea id="content" name="content" rows="6" required>{{ editing.content if editing else '' }}</textarea>
+    <div class="actions">
+      <button class="button" type="submit">{% if editing %}Enregistrer{% else %}Publier l’annonce{% endif %}</button>
+      {% if editing %}<a href="{{ url_for('admin') }}">Annuler</a>{% endif %}
+    </div>
+  </form>
+</section>
+
+<section>
+  <h2>Annonces publiées</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Date</th><th>Titre</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for a in announcements %}
+        <tr>
+          <td>{{ a.published_at.strftime('%d/%m/%Y') }}</td>
+          <td>{{ a.title }}</td>
+          <td class="row-actions">
+            <a href="{{ url_for('admin_edit', ann_id=a.id) }}">Modifier</a>
+            <form class="inline" method="post" action="{{ url_for('admin_delete', ann_id=a.id) }}"
+                  onsubmit="return confirm('Supprimer cette annonce ?');">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button class="link-button danger" type="submit">Supprimer</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3" class="empty">Aucune annonce. Publiez la première ci-dessus.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

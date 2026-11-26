@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Facultés et instituts — UMBB{% endblock %}
+{% block content %}
+<p class="eyebrow">Université M’Hamed Bougara de Boumerdès</p>
+<h1>Facultés et instituts</h1>
+<dl class="departments">
+  {% for d in departments %}
+    <dt>{{ d.name }}</dt>
+    <dd>{{ d.description }}</dd>
+  {% else %}
+    <p class="empty">Aucune faculté ou institut n’est répertorié.</p>
+  {% endfor %}
+</dl>
+{% endblock %}

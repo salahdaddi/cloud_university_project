@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Connexion administration — UMBB{% endblock %}
+{% block content %}
+<h1>Connexion à l’administration</h1>
+<form class="stack narrow" method="post" action="{{ url_for('login') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="username">Nom d’utilisateur</label>
+  <input id="username" name="username" type="text" autocomplete="username" required autofocus>
+  <label for="password">Mot de passe</label>
+  <input id="password" name="password" type="password" autocomplete="current-password" required>
+  <button class="button" type="submit">Se connecter</button>
+</form>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Actualités — UMBB{% endblock %}
+{% block content %}
+<p class="eyebrow">Université M’Hamed Bougara de Boumerdès</p>
+<h1>Actualités et annonces</h1>
+{% for a in announcements %}
+  <article class="announcement">
+    <h2>{{ a.title }}</h2>
+    <time datetime="{{ a.published_at.isoformat() }}">{{ a.published_at.strftime('%d/%m/%Y') }}</time>
+    <p class="body">{{ a.content }}</p>
+  </article>
+{% else %}
+  <p class="empty">Aucune annonce n’a encore été publiée.</p>
+{% endfor %}
+{% endblock %}

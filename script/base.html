@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Université M’Hamed Bougara de Boumerdès — UMBB{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('index') }}">UMBB <span>Université de Boumerdès</span></a>
+    <nav aria-label="Navigation principale">
+      <a href="{{ url_for('index') }}" {% if request.endpoint == 'index' %}aria-current="page"{% endif %}>Accueil</a>
+      <a href="{{ url_for('departments') }}" {% if request.endpoint == 'departments' %}aria-current="page"{% endif %}>Facultés et instituts</a>
+      <a href="{{ url_for('news') }}" {% if request.endpoint == 'news' %}aria-current="page"{% endif %}>Actualités</a>
+      <a href="https://www.univ-boumerdes.dz/" target="_blank" rel="noopener noreferrer">Site officiel</a>
+      {% if session.get('is_admin') %}
+        <a href="{{ url_for('admin') }}" {% if request.endpoint in ('admin', 'admin_edit') %}aria-current="page"{% endif %}>Gestion</a>
+        <form class="inline" method="post" action="{{ url_for('logout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="link-button" type="submit">Déconnexion</button>
+        </form>
+      {% else %}
+        <a href="{{ url_for('login') }}" {% if request.endpoint == 'login' %}aria-current="page"{% endif %}>Administration</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <p class="flash {{ category }}" role="status">{{ message }}</p>
+      {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    Portail de démonstration non officiel. Consultez le
+    <a href="https://www.univ-boumerdes.dz/" target="_blank" rel="noopener noreferrer">site officiel de l’UMBB</a>
+    pour les informations institutionnelles.
+  </footer>
+</body>
+</html>

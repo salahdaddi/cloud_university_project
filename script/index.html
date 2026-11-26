@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Boumerdès · Algérie</p>
+  <h1>Université M’Hamed Bougara de Boumerdès</h1>
+  <p class="lead">Bienvenue sur le portail de présentation de l’UMBB. Retrouvez les facultés et instituts, ainsi que les annonces publiées sur ce portail de démonstration.</p>
+  <p><a class="button" href="{{ url_for('departments') }}">Découvrir les facultés et instituts</a></p>
+  <p><a href="https://www.univ-boumerdes.dz/" target="_blank" rel="noopener noreferrer">Accéder au site officiel de l’université</a></p>
+</section>
+
+<section>
+  <h2>Dernières annonces</h2>
+  {% for a in announcements %}
+    <article class="announcement">
+      <h3>{{ a.title }}</h3>
+      <time datetime="{{ a.published_at.isoformat() }}">{{ a.published_at.strftime('%d/%m/%Y') }}</time>
+      <p>{{ a.content | truncate(180) }}</p>
+    </article>
+  {% else %}
+    <p class="empty">Aucune annonce n’a encore été publiée.</p>
+  {% endfor %}
+  <p><a href="{{ url_for('news') }}">Voir toutes les annonces</a></p>
+</section>
+{% endblock %}

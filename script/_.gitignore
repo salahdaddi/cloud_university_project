@@ -1,0 +1,8 @@
+.env
+.env.docker
+_.env
+_.env.docker
+__pycache__/
+*.pyc
+venv/
+.venv/
