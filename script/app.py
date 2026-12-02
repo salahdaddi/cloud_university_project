@@ -1,8 +1,8 @@
 
 """
-UMBB presentation and announcements portal.
+Portail d’annonces de l’Université M'Hamed Bougara de Boumerdès (UMBB).
 Flask + PostgreSQL.
-Runs locally on Windows or inside Docker.
+Même code pour Docker (VM Ubuntu), Render et l’exécution locale.
 """
 
 import hmac
@@ -36,18 +36,12 @@ from flask import (
 
 BASE_DIR = Path(__file__).resolve().parent
 
-# Load .env when running directly on Windows.
-# Docker can inject variables through docker-compose.
-env_file = BASE_DIR / ".env"
-if not env_file.exists():
-    env_file = BASE_DIR / "_.env"
-load_dotenv(env_file, override=False)
+# Local run: variables come from .env (ignored if the file does not exist).
+# Docker: injected by docker-compose. Render: set in the dashboard / render.yaml.
+# override=False => real environment variables always win over .env.
+load_dotenv(BASE_DIR / ".env", override=False)
 
-app = Flask(
-    __name__,
-    template_folder=str(BASE_DIR),
-    static_folder=str(BASE_DIR / "static"),
-)
+app = Flask(__name__)  # uses ./templates and ./static
 
 # Required configuration
 app.secret_key = os.environ["SECRET_KEY"]
@@ -63,7 +57,7 @@ if DATABASE_URL.startswith("postgres://"):
 ADMIN_USERNAME = os.environ["ADMIN_USERNAME"]
 ADMIN_PASSWORD = os.environ["ADMIN_PASSWORD"]
 
-INIT_SQL = BASE_DIR / "init.sql"
+INIT_SQL = BASE_DIR / "database" / "init.sql"
 
 app.config.update(
     SESSION_COOKIE_HTTPONLY=True,
