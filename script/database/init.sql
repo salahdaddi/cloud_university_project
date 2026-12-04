@@ -41,10 +41,5 @@ BEGIN
     ON CONFLICT (name) DO UPDATE
     SET description = EXCLUDED.description;
 
-    IF NOT EXISTS (SELECT 1 FROM announcements) THEN
-        INSERT INTO announcements (title, content, published_at) VALUES
-        ('Inscriptions du semestre de printemps', 'Les inscriptions en ligne sont ouvertes jusqu’au 15 janvier. Les étudiants doivent confirmer leur choix de modules auprès du secrétariat de leur faculté.', now() - interval '6 days'),
-        ('Horaires prolongés de la bibliothèque centrale', 'Pendant la période d’examens, la bibliothèque est ouverte de 8 h à 22 h, du dimanche au jeudi.', now() - interval '4 days'),
-        ('Conférence : l’avenir des réseaux électriques', 'La Dre Samira Benali (personnage fictif) présente ses travaux sur les réseaux intelligents jeudi à 14 h, amphithéâtre B.', now() - interval '2 days');
-    END IF;
+
 END $$;
